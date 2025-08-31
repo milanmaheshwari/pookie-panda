@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Pookie Panda</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <div class="score-container">
+                <div class="score-item">
+                    <span class="score-label">Total:</span>
+                    <span id="total-score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">Level:</span>
+                    <span id="current-level">1</span>
+                </div>
+
+            </div>
+            <div class="collectibles-counter">
+                <div class="collectible-count">
+                    <img src="icons/hug.png" alt="Hug" class="collectible-icon">
+                    <span id="hugs-count">0</span>
+                </div>
+                <div class="collectible-count">
+                    <img src="icons/flowers.png" alt="Flowers" class="collectible-icon">
+                    <span id="flowers-count">0</span>
+                </div>
+                <div class="collectible-count">
+                    <img src="icons/kiss.png" alt="Kiss" class="collectible-icon">
+                    <span id="kisses-count">0</span>
+                </div>
+                <div class="collectible-count">
+                    <img src="icons/dance.png" alt="Dance" class="collectible-icon">
+                    <span id="dance-count">0</span>
+                </div>
+                <div class="collectible-count">
+                    <img src="icons/lift.png" alt="Lift" class="collectible-icon">
+                    <span id="lift-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Canvas -->
+        <div class="game-area">
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- Game UI Overlay -->
+            <div class="game-overlay">
+                <!-- Start Screen -->
+                <div id="start-screen" class="screen active">
+                    <h1 class="game-title">🐼 Pookie Panda</h1>
+                    <p class="game-subtitle">Collect cute rewards while exploring magical places</p>
+                    <button id="start-button" class="game-button">Start Adventure</button>
+                    <div class="instructions">
+                        <h3>How to Play:</h3>
+                        <p>• Use ARROW KEYS or WASD to move</p>
+                        <p>• SPACE to jump</p>
+                        <p>• Find mysterious gift boxes for surprise rewards!</p>
+                        <p>• Each box contains a different cute interaction</p>
+                        <p>• Explore all three magical worlds to discover everything!</p>
+                    </div>
+                </div>
+
+                <!-- Pause Screen -->
+                <div id="pause-screen" class="screen">
+                    <h2>Game Paused</h2>
+                    <button id="resume-button" class="game-button">Resume</button>
+                    <button id="restart-button" class="game-button">Restart</button>
+                </div>
+
+                <!-- Game Over Screen -->
+                <div id="game-over-screen" class="screen">
+                    <h2>Game Over!</h2>
+                    <p>Total Collected: <span id="final-score">0</span></p>
+                    <div class="final-stats">
+                        <p>🤗 Hugs: <span id="final-hugs">0</span></p>
+                        <p>💋 Kisses: <span id="final-kisses">0</span></p>
+                        <p>💃 Dances: <span id="final-dance">0</span></p>
+                        <p>🏋️ Lifts: <span id="final-lift">0</span></p>
+                    </div>
+                    <button id="play-again-button" class="game-button">Play Again</button>
+                </div>
+
+                <!-- Level Complete Screen -->
+                <div id="level-complete-screen" class="screen">
+                    <h2>Level Complete!</h2>
+                    <p>Great job! 🎉</p>
+                    <p>You found all the cute interactions in this world!</p>
+                    <button id="next-level-button" class="game-button">Next Level</button>
+                </div>
+
+                <!-- Game Complete Screen -->
+                <div id="game-complete-screen" class="screen">
+                    <h1 style="color: #FF69B4; margin-bottom: 20px;">🎀 Adventure Complete! 🎉</h1>
+                    <p class="game-subtitle">Our pookie panda has explored all the magical places!</p>
+                    
+                    <div class="completion-stats">
+                        <h3 style="color: #FFD700; margin-bottom: 15px;">🏆 Total Rewards Earned 🏆</h3>
+                        <div class="reward-summary">
+                            <div class="reward-item">
+                                <img src="icons/hug.png" alt="Hug" class="reward-icon">
+                                <span class="reward-name">Hugs</span>
+                                <span class="reward-count" id="total-hugs">0</span>
+                            </div>
+                            <div class="reward-item">
+                                <img src="icons/flowers.png" alt="Flowers" class="reward-icon">
+                                <span class="reward-name">Flowers</span>
+                                <span class="reward-count" id="total-flowers">0</span>
+                            </div>
+                            <div class="reward-item">
+                                <img src="icons/kiss.png" alt="Kiss" class="reward-icon">
+                                <span class="reward-name">Kisses</span>
+                                <span class="reward-count" id="total-kisses">0</span>
+                            </div>
+                            <div class="reward-item">
+                                <img src="icons/dance.png" alt="Dance" class="reward-icon">
+                                <span class="reward-name">Dances</span>
+                                <span class="reward-count" id="total-dances">0</span>
+                            </div>
+                            <div class="reward-item">
+                                <img src="icons/lift.png" alt="Lift" class="reward-icon">
+                                <span class="reward-name">Lift</span>
+                                <span class="reward-count" id="total-lifts">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="total-summary">
+                            <h2 style="color: #FF69B4;">Total Collections: <span id="grand-total">0</span></h2>
+                        </div>
+
+                    </div>
+                    
+                    <div class="completion-options">
+                        <button id="restart-adventure-button" class="game-button">🎀 Play Again</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button id="pause-button" class="control-button">⏸️ Pause</button>
+            <button id="mute-button" class="control-button">🔊 Sound</button>
+            <div class="level-selector">
+                <label for="level-select">Level:</label>
+                <select id="level-select">
+                    <option value="1">🏰 Vienna</option>
+                    <option value="2">🎈 Turkey</option>
+                    <option value="3">🗼 Paris</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements (Web Audio API will be used for generated sounds) -->
+
+    <script src="game.js"></script>
+</body>
+</html> 
